@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("d0e66d19-4e50-4e98-9145-732783a12629")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("NotificationServiceApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+48d815ec506b509b1cab7e5d366efc87dc7444de")]
 [assembly: System.Reflection.AssemblyProductAttribute("NotificationServiceApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NotificationServiceApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

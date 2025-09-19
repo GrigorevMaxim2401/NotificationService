@@ -2,33 +2,47 @@ using Confluent.Kafka;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace NotificationServiceApi.Services
 {
+    /// <summary>
+    ///Фоновый сервис для прослушивания Kafka топика payment_status_changed
+    /// </summary>
     public class KafkaConsumerService : BackgroundService
     {
         private readonly ILogger<KafkaConsumerService> _logger;
+        private readonly WebSocketNotifierService _notifier;
 
-        public KafkaConsumerService(ILogger<KafkaConsumerService> logger)
+        /// <summary>
+        /// Словарь для сопоставления статуса платежа с текстом уведомления
+        /// </summary>
+        private readonly Dictionary<string, Func<PaymentMessage, string>> _statusMessages =
+            new()
+            {
+                { "Success", msg => $"Оплата успешно. Заказ ID={msg.Id}, сумма={msg.Amount}" },
+                { "Cancel", msg => $"Оплата не выполнена. Заказ ID={msg.Id}" },
+                { "Pending", msg => $"Заказ ID={msg.Id} ожидает оплаты" }
+            };
+
+        public KafkaConsumerService(ILogger<KafkaConsumerService> logger, WebSocketNotifierService notifier)
         {
             _logger = logger;
+            _notifier = notifier;
         }
-
+        /// <summary>
+        /// Основной метод, выполняемый в фоне: подписка на топик Kafka, обработка сообщений и отправка уведомлений
+        /// </summary>
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             var config = new ConsumerConfig
             {
-                GroupId = "notification-service-group-" + Guid.NewGuid(),
+                GroupId = "notification-service-group",
                 BootstrapServers = "localhost:9092",
                 AutoOffsetReset = AutoOffsetReset.Earliest
             };
 
-
             using var consumer = new ConsumerBuilder<Ignore, string>(config).Build();
             consumer.Subscribe("payment_status_changed");
-
 
             try
             {
@@ -41,26 +55,19 @@ namespace NotificationServiceApi.Services
 
                         if (message != null)
                         {
-                            switch (message.Status)
-                            {
-                                case "Success":
-                                    _logger.LogInformation("Оплата совершена успешно. Заказ ID={Id} оплачен.", message.Id);
-                                    break;
-                                case "Cancel":
-                                    _logger.LogInformation("Оплата не совершена. Заказ ID={Id} отменён.", message.Id);
-                                    break;
-                                case "Pending":
-                                    _logger.LogInformation("Заказ ID={Id} ожидает оплаты.", message.Id);
-                                    break;
-                            }
+                            var notification = _statusMessages.TryGetValue(message.Status, out var func)
+                                ? func(message)
+                                : $"Заказ ID={message.Id}, статус: {message.Status}";
+
+                            _logger.LogInformation(notification);
+
+                            await _notifier.NotifyAllAsync(notification);
                         }
                     }
                     catch (ConsumeException ex)
                     {
                         _logger.LogError(ex, "Ошибка при получении сообщения из Kafka");
                     }
-
-                    await Task.Delay(100, stoppingToken);
                 }
             }
             catch (OperationCanceledException)
@@ -70,5 +77,8 @@ namespace NotificationServiceApi.Services
         }
     }
 
+    /// <summary>
+    /// Сообщение платежа из Kafka
+    /// </summary>
     public record PaymentMessage(int Id, decimal Amount, string Status);
 }
