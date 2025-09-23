@@ -1,4 +1,11 @@
-C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\appsettings.Development.json
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.csproj.AssemblyReference.cache
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.GeneratedMSBuildEditorConfig.editorconfig
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.AssemblyInfoInputs.cache
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.AssemblyInfo.cs
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.csproj.CoreCompileInputs.cache
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.MvcApplicationPartsAssemblyInfo.cs
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.MvcApplicationPartsAssemblyInfo.cache
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\appsettings.json
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\NotificationServiceApi.staticwebassets.endpoints.json
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\NotificationServiceApi.exe
@@ -14,7 +21,8 @@ C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\Swashbuc
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-arm64\native\librdkafka.so
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-x64\native\alpine-librdkafka.so
-C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-x64\native\centos8-librdkafka.so
+C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-x64\native\centos6-librdkafka.so
+C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-x64\native\centos7-librdkafka.so
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\linux-x64\native\librdkafka.so
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\osx-arm64\native\librdkafka.dylib
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\osx-x64\native\librdkafka.dylib
@@ -36,14 +44,6 @@ C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\win-x86\native\vcruntime140.dll
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\win-x86\native\zlib1.dll
 C:\_project\NotificationService\NotificationServiceApi\bin\Debug\net9.0\runtimes\win-x86\native\zstd.dll
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.csproj.AssemblyReference.cache
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\rpswa.dswa.cache.json
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.GeneratedMSBuildEditorConfig.editorconfig
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.AssemblyInfoInputs.cache
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.AssemblyInfo.cs
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.csproj.CoreCompileInputs.cache
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.MvcApplicationPartsAssemblyInfo.cs
-C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.MvcApplicationPartsAssemblyInfo.cache
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
@@ -58,3 +58,4 @@ C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\refint\N
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.pdb
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.genruntimeconfig.cache
 C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\ref\NotificationServiceApi.dll
+C:\_project\NotificationService\NotificationServiceApi\obj\Debug\net9.0\NotificationServiceApi.sourcelink.json
