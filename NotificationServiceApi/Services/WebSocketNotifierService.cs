@@ -1,18 +1,18 @@
-using System.Net.WebSockets;
+п»їusing System.Net.WebSockets;
 using System.Text;
 using System.Collections.Concurrent;
 
 namespace NotificationServiceApi.Services
 {
     /// <summary>
-    /// Сервис для управления подключениями WebSocket и рассылки сообщений всем клиентам
+    /// РЎРµСЂРІРёСЃ РґР»СЏ СѓРїСЂР°РІР»РµРЅРёСЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏРјРё WebSocket Рё СЂР°СЃСЃС‹Р»РєРё СЃРѕРѕР±С‰РµРЅРёР№ РІСЃРµРј РєР»РёРµРЅС‚Р°Рј
     /// </summary>
     public class WebSocketNotifierService
     {
         private readonly ConcurrentDictionary<Guid, WebSocket> _sockets = new();
 
         /// <summary>
-        /// Регистрирует новое WebSocket-подключение и возвращает его уникальный идентификатор
+        /// Р РµРіРёСЃС‚СЂРёСЂСѓРµС‚ РЅРѕРІРѕРµ WebSocket-РїРѕРґРєР»СЋС‡РµРЅРёРµ Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РµРіРѕ СѓРЅРёРєР°Р»СЊРЅС‹Р№ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ
         /// </summary>
         public Guid AddSocket(WebSocket socket)
         {
@@ -22,7 +22,7 @@ namespace NotificationServiceApi.Services
         }
 
         /// <summary>
-        /// Удаляет отключённый WebSocket по его идентификатору
+        /// РЈРґР°Р»СЏРµС‚ РѕС‚РєР»СЋС‡С‘РЅРЅС‹Р№ WebSocket РїРѕ РµРіРѕ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂСѓ
         /// </summary>
         public void RemoveSocket(Guid id)
         {
@@ -30,7 +30,7 @@ namespace NotificationServiceApi.Services
         }
 
         /// <summary>
-        /// Отправляет текстовое уведомление всем подключённым WebSocket клиентам
+        /// РћС‚РїСЂР°РІР»СЏРµС‚ С‚РµРєСЃС‚РѕРІРѕРµ СѓРІРµРґРѕРјР»РµРЅРёРµ РІСЃРµРј РїРѕРґРєР»СЋС‡С‘РЅРЅС‹Рј WebSocket РєР»РёРµРЅС‚Р°Рј
         /// </summary>
         public async Task NotifyAllAsync(string message)
         {

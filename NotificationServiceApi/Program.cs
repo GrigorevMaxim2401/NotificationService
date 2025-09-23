@@ -1,32 +1,32 @@
-using NotificationServiceApi.Services;
+п»їusing NotificationServiceApi.Services;
 /// <summary>
-/// Настройка и запуск NotificationService с поддержкой WebSocket и Kafka Consumer
+/// РќР°СЃС‚СЂРѕР№РєР° Рё Р·Р°РїСѓСЃРє NotificationService СЃ РїРѕРґРґРµСЂР¶РєРѕР№ WebSocket Рё Kafka Consumer
 /// </summary>
 var builder = WebApplication.CreateBuilder(args);
 
-// Регистрируем сервис для рассылки уведомлений через WebSocket
+// Р РµРіРёСЃС‚СЂРёСЂСѓРµРј СЃРµСЂРІРёСЃ РґР»СЏ СЂР°СЃСЃС‹Р»РєРё СѓРІРµРґРѕРјР»РµРЅРёР№ С‡РµСЂРµР· WebSocket
 builder.Services.AddSingleton<WebSocketNotifierService>();
-// Регистрируем фоновый сервис для прослушивания Kafka топика
+// Р РµРіРёСЃС‚СЂРёСЂСѓРµРј С„РѕРЅРѕРІС‹Р№ СЃРµСЂРІРёСЃ РґР»СЏ РїСЂРѕСЃР»СѓС€РёРІР°РЅРёСЏ Kafka С‚РѕРїРёРєР°
 builder.Services.AddHostedService<KafkaConsumerService>();
-// Подключаем контроллеры и Swagger для документации
+// РџРѕРґРєР»СЋС‡Р°РµРј РєРѕРЅС‚СЂРѕР»Р»РµСЂС‹ Рё Swagger РґР»СЏ РґРѕРєСѓРјРµРЅС‚Р°С†РёРё
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
-// Включаем Swagger UI
+// Р’РєР»СЋС‡Р°РµРј Swagger UI
 app.UseSwagger();
 app.UseSwaggerUI();
-// Настройка маршрутизации и поддержки WebSocket
+// РќР°СЃС‚СЂРѕР№РєР° РјР°СЂС€СЂСѓС‚РёР·Р°С†РёРё Рё РїРѕРґРґРµСЂР¶РєРё WebSocket
 app.UseRouting();
 app.UseWebSockets();
 
-// Обработка WebSocket соединений по маршруту /ws
+// РћР±СЂР°Р±РѕС‚РєР° WebSocket СЃРѕРµРґРёРЅРµРЅРёР№ РїРѕ РјР°СЂС€СЂСѓС‚Сѓ /ws
 app.Map("/ws", async context =>
 {
     if (!context.WebSockets.IsWebSocketRequest)
     {
-        context.Response.StatusCode = 400;// Не WebSocket запрос
+        context.Response.StatusCode = 400;// РќРµ WebSocket Р·Р°РїСЂРѕСЃ
         return;
     }
 
@@ -38,12 +38,12 @@ app.Map("/ws", async context =>
     var result = await socket.ReceiveAsync(buffer, CancellationToken.None);
     while (!result.CloseStatus.HasValue)
     {
-        // Чтение сообщений от клиента (при необходимости)
+        // Р§С‚РµРЅРёРµ СЃРѕРѕР±С‰РµРЅРёР№ РѕС‚ РєР»РёРµРЅС‚Р° (РїСЂРё РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё)
         result = await socket.ReceiveAsync(buffer, CancellationToken.None);
     }
-    // Закрытие WebSocket соединения и удаление из списка активных
+    // Р—Р°РєСЂС‹С‚РёРµ WebSocket СЃРѕРµРґРёРЅРµРЅРёСЏ Рё СѓРґР°Р»РµРЅРёРµ РёР· СЃРїРёСЃРєР° Р°РєС‚РёРІРЅС‹С…
     await socket.CloseAsync(result.CloseStatus.Value, result.CloseStatusDescription, CancellationToken.None);
     notifier.RemoveSocket(id);
 });
-// Запуск приложения
+// Р—Р°РїСѓСЃРє РїСЂРёР»РѕР¶РµРЅРёСЏ
 app.Run();

@@ -1,4 +1,4 @@
-using Confluent.Kafka;
+п»їusing Confluent.Kafka;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace NotificationServiceApi.Services
 {
     /// <summary>
-    ///Фоновый сервис для прослушивания Kafka топика payment_status_changed
+    ///Р¤РѕРЅРѕРІС‹Р№ СЃРµСЂРІРёСЃ РґР»СЏ РїСЂРѕСЃР»СѓС€РёРІР°РЅРёСЏ Kafka С‚РѕРїРёРєР° payment_status_changed
     /// </summary>
     public class KafkaConsumerService : BackgroundService
     {
@@ -14,14 +14,14 @@ namespace NotificationServiceApi.Services
         private readonly WebSocketNotifierService _notifier;
 
         /// <summary>
-        /// Словарь для сопоставления статуса платежа с текстом уведомления
+        /// РЎР»РѕРІР°СЂСЊ РґР»СЏ СЃРѕРїРѕСЃС‚Р°РІР»РµРЅРёСЏ СЃС‚Р°С‚СѓСЃР° РїР»Р°С‚РµР¶Р° СЃ С‚РµРєСЃС‚РѕРј СѓРІРµРґРѕРјР»РµРЅРёСЏ
         /// </summary>
         private readonly Dictionary<string, Func<PaymentMessage, string>> _statusMessages =
             new()
             {
-                { "Success", msg => $"Оплата успешно. Заказ ID={msg.Id}, сумма={msg.Amount}" },
-                { "Cancel", msg => $"Оплата не выполнена. Заказ ID={msg.Id}" },
-                { "Pending", msg => $"Заказ ID={msg.Id} ожидает оплаты" }
+                { "Success", msg => $"РћРїР»Р°С‚Р° СѓСЃРїРµС€РЅРѕ. Р—Р°РєР°Р· ID={msg.Id}, СЃСѓРјРјР°={msg.Amount}" },
+                { "Cancel", msg => $"РћРїР»Р°С‚Р° РЅРµ РІС‹РїРѕР»РЅРµРЅР°. Р—Р°РєР°Р· ID={msg.Id}" },
+                { "Pending", msg => $"Р—Р°РєР°Р· ID={msg.Id} РѕР¶РёРґР°РµС‚ РѕРїР»Р°С‚С‹" }
             };
 
         public KafkaConsumerService(ILogger<KafkaConsumerService> logger, WebSocketNotifierService notifier)
@@ -30,7 +30,7 @@ namespace NotificationServiceApi.Services
             _notifier = notifier;
         }
         /// <summary>
-        /// Основной метод, выполняемый в фоне: подписка на топик Kafka, обработка сообщений и отправка уведомлений
+        /// РћСЃРЅРѕРІРЅРѕР№ РјРµС‚РѕРґ, РІС‹РїРѕР»РЅСЏРµРјС‹Р№ РІ С„РѕРЅРµ: РїРѕРґРїРёСЃРєР° РЅР° С‚РѕРїРёРє Kafka, РѕР±СЂР°Р±РѕС‚РєР° СЃРѕРѕР±С‰РµРЅРёР№ Рё РѕС‚РїСЂР°РІРєР° СѓРІРµРґРѕРјР»РµРЅРёР№
         /// </summary>
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
@@ -57,7 +57,7 @@ namespace NotificationServiceApi.Services
                         {
                             var notification = _statusMessages.TryGetValue(message.Status, out var func)
                                 ? func(message)
-                                : $"Заказ ID={message.Id}, статус: {message.Status}";
+                                : $"Р—Р°РєР°Р· ID={message.Id}, СЃС‚Р°С‚СѓСЃ: {message.Status}";
 
                             _logger.LogInformation(notification);
 
@@ -66,7 +66,7 @@ namespace NotificationServiceApi.Services
                     }
                     catch (ConsumeException ex)
                     {
-                        _logger.LogError(ex, "Ошибка при получении сообщения из Kafka");
+                        _logger.LogError(ex, "РћС€РёР±РєР° РїСЂРё РїРѕР»СѓС‡РµРЅРёРё СЃРѕРѕР±С‰РµРЅРёСЏ РёР· Kafka");
                     }
                 }
             }
@@ -78,7 +78,7 @@ namespace NotificationServiceApi.Services
     }
 
     /// <summary>
-    /// Сообщение платежа из Kafka
+    /// РЎРѕРѕР±С‰РµРЅРёРµ РїР»Р°С‚РµР¶Р° РёР· Kafka
     /// </summary>
     public record PaymentMessage(int Id, decimal Amount, string Status);
 }
